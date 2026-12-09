@@ -2,7 +2,7 @@
 % SPDX-License-Identifier: MIT
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{lecture-notes}[00.00.0000 0.0.0 Useful commands for my lecture notes]
+\ProvidesPackage{\@currpath\@currname}[00.00.0000 0.0.0 Useful commands for my lecture notes]
 
 \RequirePackage{pgfopts}
 \pgfkeys{
@@ -10,8 +10,6 @@
   russian/.store in=\ln@russian,
 }
 \ProcessPgfPackageOptions{/ln}
-
-\RequirePackage[utf8]{inputenc}
 
 \ifdefined\ln@russian
   \RequirePackage{fontspec}
@@ -27,7 +25,9 @@
 \fi
 \renewcommand{\familydefault}{\sfdefault}
 
-\PassOptionsToPackage{verbose=silent}{microtype}
+\@ifpackageloaded{microtype}
+  {\microtypesetup{verbose=silent}}
+  {\PassOptionsToPackage{verbose=silent}{microtype}}
 
 \PassOptionsToPackage{olditem}{paralist}
 \RequirePackage{paralist}
