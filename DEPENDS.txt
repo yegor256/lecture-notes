@@ -30,6 +30,7 @@ hard fontsize
 hard footmisc
 hard framed
 hard fvextra
+hard handstroke
 hard href-ul
 hard huawei
 hard hyperref
