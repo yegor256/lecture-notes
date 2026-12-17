@@ -175,6 +175,12 @@
   {\scriptsize Source: \fullcite{#1}\par}%
 }
 
+% Cites a web source on a slide without a bibliography entry:
+% author, venue, title, date, and link.
+\newcommand\lnSaidBy[5]{%
+  {\color{grey}\scriptsize #1, #2, #3, {\color{orange}#4}, \href{#5}{link}\par}%
+}
+
 \AtBeginDocument{%
   \ifdef{\thesubtitle}{%
     \pptLeft{\thetitle~\thesubtitle}%
